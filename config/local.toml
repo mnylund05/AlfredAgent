@@ -1,0 +1,13 @@
+# Local development overrides — no cluster required.
+# Copy to config/common.toml or use with ALFRED_ env vars.
+
+[zenoh]
+mode = "peer"
+connect = []
+
+[ollama]
+host = "http://localhost:11434"
+model = "llama3.2:3b"
+
+[ssh]
+default_user = "alfred"

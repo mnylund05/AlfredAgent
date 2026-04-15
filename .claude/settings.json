@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ssh alfred-*)",
+      "Bash(ssh 192.168.8.*)",
+      "Bash(scp * alfred-*:*)",
+      "Bash(scp * 192.168.8.*:*)",
+      "Bash(scp alfred-*:* *)",
+      "Bash(scp 192.168.8.*:* *)",
+      "Bash(rsync * alfred-*:*)",
+      "Bash(rsync * 192.168.8.*:*)",
+      "Bash(rsync alfred-*:* *)"
+    ]
+  }
+}

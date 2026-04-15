@@ -1,0 +1,31 @@
+[package]
+name = "alfred-cli"
+version = "0.1.0"
+edition = "2021"
+rust-version.workspace = true
+description = "Alfred unified management CLI: deploy, phase, check, security, backup, node"
+
+[[bin]]
+name = "alfred"
+path = "src/main.rs"
+
+[dependencies]
+alfred-common = { workspace = true }
+tokio = { workspace = true }
+clap = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+bollard = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+chrono = { workspace = true }
+rcgen = { workspace = true }
+rand = { workspace = true }
+regex = { workspace = true }
+zenoh = { workspace = true }
+futures = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,0 +1,33 @@
+[package]
+name = "alfred-common"
+version = "0.1.0"
+edition = "2021"
+rust-version.workspace = true
+description = "Shared library for Alfred cluster: topology, SSH, Ollama, database, Zenoh, config"
+
+[dependencies]
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+bincode = { workspace = true }
+sqlx = { workspace = true }
+reqwest = { workspace = true }
+russh = { workspace = true }
+russh-keys = { workspace = true }
+zenoh = { workspace = true }
+tracing = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }
+config = { workspace = true }
+futures = { workspace = true }
+tokio-stream = { workspace = true }
+prometheus = { workspace = true }
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+wiremock = { workspace = true }
+tokio-test = { workspace = true }

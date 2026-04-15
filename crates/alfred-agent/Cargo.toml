@@ -1,0 +1,56 @@
+[package]
+name = "alfred-agent"
+version = "0.1.0"
+edition = "2021"
+rust-version.workspace = true
+description = "Alfred per-node cluster agent with feature-flagged roles"
+
+[lib]
+name = "alfred_agent"
+path = "src/lib.rs"
+
+[[bin]]
+name = "alfred-agent"
+path = "src/main.rs"
+
+[features]
+default = []
+speech = ["dep:alfred-wyoming"]
+ai = ["dep:ort"]
+satellite = ["dep:tract-onnx", "dep:hound"]
+db = []  # uses sqlx postgres feature already in common
+jetson = []
+hailo = []  # future: will depend on hailo-rt-sys bindings
+all = ["speech", "ai", "satellite", "db", "jetson"]
+
+[dependencies]
+alfred-common = { workspace = true }
+alfred-wyoming = { workspace = true, optional = true }
+tokio = { workspace = true }
+axum = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+reqwest = { workspace = true }
+clap = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+chrono = { workspace = true }
+prometheus = { workspace = true }
+futures = { workspace = true }
+sqlx = { workspace = true }
+ort = { workspace = true, optional = true }
+tract-onnx = { workspace = true, optional = true }
+hound = { workspace = true, optional = true }
+uuid = { workspace = true }
+regex = { workspace = true }
+zenoh = { workspace = true }
+
+[dev-dependencies]
+wiremock = { workspace = true }
+tokio-test = { workspace = true }
+tempfile = { workspace = true }
+
+[lints]
+workspace = true

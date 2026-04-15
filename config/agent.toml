@@ -1,0 +1,67 @@
+# Alfred Agent Configuration
+# Settings for the per-node cluster agent. Feature-flagged roles read
+# their own sections; unused sections are ignored.
+# Values here override config/common.toml. Env vars override everything.
+
+# Prometheus metrics server port
+metrics_port = 9100
+
+# Zenoh heartbeat interval in seconds
+heartbeat_interval_secs = 30
+
+# --- Satellite role (--features satellite) ---
+
+[satellite.audio]
+sample_rate = 16000
+channels = 1
+chunk_size = 1280
+noise_gate_threshold = 0.01
+device = "default"
+max_retries = 5
+initial_backoff_secs = 1
+
+[satellite.wakeword]
+model_path = "/etc/alfred/models/wakeword.onnx"
+threshold = 0.5
+trigger_count = 3
+refractory_frames = 50
+
+[satellite.vad]
+energy_threshold = 0.02
+frame_size = 320
+min_speech_frames = 5
+max_silence_frames = 30
+max_buffer_seconds = 10
+
+# --- Speech role (--features speech) ---
+
+[speech]
+pipeline_timeout_secs = 30
+max_audio_buffer_seconds = 30
+
+[speech.whisper]
+host = "127.0.0.1"
+port = 10300
+
+[speech.piper]
+host = "127.0.0.1"
+port = 10200
+
+# --- AI role (--features ai) ---
+
+[ai]
+searxng_url = "http://192.168.8.33:8888"
+search_enabled = true
+search_max_results = 5
+search_timeout_secs = 10
+search_store_memory = true
+
+# --- Memory/DB role (--features db) ---
+
+[memory]
+# PostgreSQL URL (default: derived from cluster topology alfred-db node)
+# postgres_url = "postgresql://alfred:alfred@192.168.8.32:5432/alfred_memory"
+# ChromaDB URL (default: derived from cluster topology alfred-db node)
+# chromadb_url = "http://192.168.8.32:8000"
+pool_max_connections = 5
+pool_timeout_secs = 10

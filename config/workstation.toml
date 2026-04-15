@@ -1,0 +1,33 @@
+# Alfred Workstation Configuration
+# Settings specific to the deploy-manager + wake-word combined binary (port 8000).
+# Values here override config/common.toml. Env vars override everything.
+
+# SQLite connection string
+database_url = "sqlite:alfred-workstation.db?mode=rwc"
+
+# HTTP bind address
+bind_address = "0.0.0.0:8000"
+
+# Data directory for samples, models, exports
+data_dir = "data"
+
+# Directory containing deployment phase scripts
+scripts_dir = "scripts"
+
+# Piper TTS server URL (optional, for wake word sample generation)
+# piper_tts_url = "http://192.168.8.31:10200"
+
+[deploy]
+# Maximum time (seconds) a single phase can run before timeout
+phase_timeout_secs = 3600
+# Maximum combined stdout+stderr bytes captured per phase execution
+max_output_bytes = 52428800  # 50 MB
+
+[wakeword]
+# Audio validation parameters for wake word samples
+required_sample_rate = 16000
+required_channels = 1
+min_duration_ms = 300
+max_duration_ms = 5000
+min_peak_amplitude = 0.05
+clipping_threshold = 0.95

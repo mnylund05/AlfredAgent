@@ -1,0 +1,6 @@
+# Alfred Control Configuration
+# Settings for the cluster control plane (runs on alfred-mgmt).
+# Values here override config/common.toml. Env vars override everything.
+
+# HTTP bind address
+bind_address = "0.0.0.0:8200"

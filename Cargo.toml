@@ -1,0 +1,131 @@
+[workspace]
+members = [
+    "crates/alfred-common",
+    "crates/alfred-web",
+    "crates/alfred-wyoming",
+    "crates/alfred-workstation",
+    "crates/alfred-agent",
+    "crates/alfred-control",
+    "crates/alfred-cli",
+]
+resolver = "2"
+
+[workspace.package]
+rust-version = "1.87"
+
+[workspace.dependencies]
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# Web framework
+axum = { version = "0.8", features = ["ws", "multipart"] }
+tower = "0.5"
+tower-http = { version = "0.6", features = ["cors", "fs", "trace"] }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+bincode = "1"
+
+# Database
+sqlx = { version = "0.8", features = [
+    "runtime-tokio",
+    "sqlite",
+    "postgres",
+    "chrono",
+    "uuid",
+    "json",
+    "migrate",
+] }
+
+# HTTP client
+reqwest = { version = "0.12", default-features = false, features = [
+    "json",
+    "stream",
+    "rustls-tls",
+] }
+
+# SSH
+russh = "0.46"
+russh-keys = "0.46"
+
+# Docker API
+bollard = "0.18"
+
+# Messaging / IPC
+zenoh = { version = "1.8", default-features = false, features = ["transport_tcp", "transport_udp"] }
+
+# ML / Inference
+tch = { version = "0.17" }
+ort = { version = "2.0.0-rc.12", default-features = false, features = ["std", "download-binaries", "tls-rustls"] }
+tract-onnx = "0.21"
+ndarray = "0.16"
+
+# Audio
+hound = "3"
+
+# CLI
+clap = { version = "4", features = ["derive"] }
+
+# Observability
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+prometheus = "0.13"
+
+# Error handling
+thiserror = "2"
+anyhow = "1"
+
+# Auth
+sha2 = "0.10"
+# Configuration
+config = "0.14"
+
+# Date/time and IDs
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+
+# Crypto / TLS
+rcgen = { version = "0.13", features = ["pem", "x509-parser"] }
+rand = "0.8"
+
+# Testing
+wiremock = "0.6"
+tokio-test = "0.4"
+tempfile = "3"
+
+# HTTP types
+http = "1"
+
+# Misc
+regex = "1"
+futures = "0.3"
+tokio-stream = "0.1"
+base64 = "0.22"
+
+# Internal crates
+alfred-common = { path = "crates/alfred-common" }
+alfred-web = { path = "crates/alfred-web" }
+alfred-wyoming = { path = "crates/alfred-wyoming" }
+
+[workspace.lints.clippy]
+needless_borrow = "warn"
+manual_range_contains = "warn"
+redundant_field_names = "warn"
+clone_on_copy = "warn"
+unnecessary_wraps = "warn"
+manual_flatten = "warn"
+collapsible_str_replace = "warn"
+needless_pass_by_value = "warn"
+redundant_closure = "warn"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+unused_imports = "warn"
+
+[profile.release]
+opt-level = "z"
+lto = true
+strip = true
+codegen-units = 1
+panic = "abort"

@@ -1,0 +1,92 @@
+# Alfred Common Configuration
+# Shared settings for all binaries (workstation, agent, control, cli).
+# Override any value with ALFRED_ prefixed env vars (double-underscore for nesting).
+# Example: ALFRED_SSH__DEFAULT_USER=root
+
+# Enable debug logging
+# debug = false
+
+# Enable dry-run mode (no actual changes)
+# dry_run = false
+
+# Node addressing mode: "hostname" or "ip"
+# address_mode = "hostname"
+
+# Cluster network CIDR
+# cluster_network = "192.168.8.0/24"
+
+[ssh]
+default_user = "alfred"
+timeout_seconds = 30
+# key_path = "/home/alfred/.ssh/id_ed25519"
+# known_hosts_path = "/home/alfred/.ssh/known_hosts"
+
+[ollama]
+host = "http://localhost:11434"
+model = "llama3.2:3b"
+timeout_seconds = 120
+
+[zenoh]
+mode = "client"
+connect = ["tcp/192.168.8.30:7447"]
+# listen = []
+# shared_memory = false
+
+# Cluster node definitions.
+# Each [[nodes]] block defines one node. Remove or add entries to match your cluster.
+
+[[nodes]]
+hostname = "alfred-mgmt"
+ip = "192.168.8.30"
+role = "manager"
+hardware = "Pi 5"
+services = ["prometheus", "grafana", "loki", "alertmanager", "jaeger", "otel-collector", "nginx"]
+
+[[nodes]]
+hostname = "alfred-jetson"
+ip = "192.168.8.20"
+role = "worker"
+hardware = "Jetson Orin Nano"
+services = ["ollama"]
+
+[[nodes]]
+hostname = "alfred-speech"
+ip = "192.168.8.31"
+role = "worker"
+hardware = "Pi 5 + Hailo-10H"
+services = ["wyoming-whisper", "wyoming-piper", "wyoming-satellite-server"]
+
+[[nodes]]
+hostname = "alfred-db"
+ip = "192.168.8.32"
+role = "worker"
+hardware = "Pi 5"
+services = ["postgres", "chromadb", "pgadmin"]
+
+[[nodes]]
+hostname = "alfred-gateway"
+ip = "192.168.8.33"
+role = "worker"
+hardware = "Pi 5"
+services = ["searxng"]
+
+[[nodes]]
+hostname = "alfred-ai-functions"
+ip = "192.168.8.34"
+role = "worker"
+hardware = "Pi 5 + Hailo-10H + USB Audio"
+services = ["hailo-scheduler", "ollama-bridge", "ai-functions-api", "alfred-memory", "wyoming-satellite"]
+
+[[nodes]]
+hostname = "alfred-kitchen"
+ip = "192.168.8.40"
+role = "satellite"
+hardware = "Pi Zero 2W + USB Audio"
+services = ["wyoming-satellite"]
+
+[[nodes]]
+hostname = "alfred-bedroom"
+ip = "192.168.8.41"
+role = "satellite"
+hardware = "Pi Zero 2W + USB Audio"
+services = ["wyoming-satellite"]

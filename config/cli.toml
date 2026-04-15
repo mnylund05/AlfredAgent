@@ -1,0 +1,3 @@
+# Alfred CLI Configuration
+# The CLI inherits all settings from config/common.toml.
+# Add CLI-specific settings here as needed.
